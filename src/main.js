@@ -246,6 +246,7 @@ const panelTexture = new THREE.CanvasTexture(panelCanvas);
 panelTexture.colorSpace = THREE.SRGBColorSpace;
 
 const vrUIGroup = new THREE.Group();
+vrUIGroup.visible = false;
 vrUIGroup.position.set(0.80, 0, 0.16);
 vrUIGroup.rotation.y = -0.32;
 stageGroup.add(vrUIGroup);
@@ -435,7 +436,12 @@ function toggleMusic() {
   updateAudioUI();
 }
 
+renderer.xr.addEventListener('sessionstart', () => {
+  vrUIGroup.visible = true;
+});
+
 renderer.xr.addEventListener('sessionend', () => {
+  vrUIGroup.visible = false;
   if (isPlayingMusic) toggleMusic();
 });
 
