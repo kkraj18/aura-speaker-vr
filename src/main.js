@@ -490,6 +490,36 @@ const vrVolDownBtn = createMiniVRButton('VOL  -', -0.15, 0.53, () => setVolume(m
 const vrVolUpBtn = createMiniVRButton('VOL  +', 0.15, 0.53, () => setVolume(musicVolume + 0.15));
 const vrButtons = [vrExplodeBtn, vrFinishBtn, vrMusicBtn, vrVolDownBtn, vrVolUpBtn];
 
+// Subtle hover glow for 3D VR buttons when pointed at by either controller
+const hoveredVRButtons = new Set();
+
+function updateVRButtonHover() {
+  hoveredVRButtons.clear();
+  if (!vrUIGroup.visible) return;
+
+  [controller0, controller1].forEach((controller) => {
+    tempMatrix.identity().extractRotation(controller.matrixWorld);
+    raycaster.ray.origin.setFromMatrixPosition(controller.matrixWorld);
+    raycaster.ray.direction.set(0, 0, -1).applyMatrix4(tempMatrix);
+    const hits = raycaster.intersectObjects(vrButtons, false);
+    if (hits.length > 0) {
+      hoveredVRButtons.add(hits[0].object);
+    }
+  });
+
+  vrButtons.forEach((btn) => {
+    const isHovered = hoveredVRButtons.has(btn);
+    const targetScale = isHovered ? 1.055 : 1.0;
+    btn.scale.lerp(new THREE.Vector3(targetScale, targetScale, 1), 0.22);
+
+    if (isHovered) {
+      btn.material.color.setRGB(1.32, 1.24, 1.05); // Warm subtle gold-white glow
+    } else {
+      btn.material.color.setRGB(1, 1, 1);
+    }
+  });
+}
+
 function handleVRButtonClick(controller) {
   tempMatrix.identity().extractRotation(controller.matrixWorld);
   raycaster.ray.origin.setFromMatrixPosition(controller.matrixWorld);
@@ -632,5 +662,6 @@ renderer.setAnimationLoop(() => {
   }
 
   controls.update();
+  if (typeof updateVRButtonHover === 'function') updateVRButtonHover();
   renderer.render(scene, camera);
 });
