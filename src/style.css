@@ -1,0 +1,206 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #f3f1ed;
+  color: #18181b;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  overflow: hidden;
+}
+
+#app {
+  width: 100vw;
+  height: 100vh;
+}
+
+.brand-lockup {
+  position: fixed;
+  top: 28px;
+  left: 32px;
+  z-index: 10;
+  pointer-events: none;
+  border-left: 2px solid #9a7441;
+  padding-left: 14px;
+}
+
+.brand-lockup .eyebrow {
+  display: block;
+  font-size: 0.68rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #6b675f;
+  margin-bottom: 4px;
+}
+
+.brand-lockup h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 2rem;
+  font-weight: 400;
+  letter-spacing: 0.26em;
+  color: #18181b;
+}
+
+.side-dock {
+  position: fixed;
+  top: 28px;
+  right: 32px;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 196px;
+}
+
+.side-dock button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(255, 255, 255, 0.78);
+  color: #18181b;
+  border: 1px solid rgba(24, 24, 27, 0.16);
+  border-radius: 2px;
+  padding: 11px 14px;
+  font-size: 0.76rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  text-align: left;
+}
+
+.side-dock button .idx {
+  font-family: Georgia, serif;
+  font-size: 0.78rem;
+  color: #9a7441;
+  transition: color 0.2s ease;
+}
+
+.side-dock button:hover {
+  background: #18181b;
+  color: #f7f4ee;
+  border-color: #18181b;
+}
+
+.side-dock button:hover .idx,
+.side-dock button.active .idx {
+  color: #e2be82;
+}
+
+.side-dock button.active {
+  background: #9a7441;
+  color: #ffffff;
+  border-color: #9a7441;
+}
+
+/* Sharp architectural VR button in bottom-right */
+#VRButton {
+  left: auto !important;
+  right: 32px !important;
+  bottom: 28px !important;
+  width: 196px !important;
+  border-radius: 2px !important;
+  background: #18181b !important;
+  color: #f7f4ee !important;
+  border: 1px solid #18181b !important;
+  font-size: 0.74rem !important;
+  letter-spacing: 0.14em !important;
+  opacity: 0.95 !important;
+  padding: 12px 10px !important;
+}
+
+#VRButton:hover {
+  background: #9a7441 !important;
+  border-color: #9a7441 !important;
+}
+
+@media (max-width: 640px) {
+  .brand-lockup {
+    top: 18px;
+    left: 18px;
+  }
+  .brand-lockup h1 {
+    font-size: 1.35rem;
+  }
+  .side-dock {
+    top: auto;
+    bottom: 74px;
+    right: 18px;
+    left: 18px;
+    width: auto;
+    flex-direction: row;
+  }
+  .side-dock button {
+    flex: 1;
+    justify-content: center;
+    padding: 10px 8px;
+    font-size: 0.68rem;
+  }
+  #VRButton {
+    left: 18px !important;
+    right: 18px !important;
+    width: auto !important;
+    bottom: 18px !important;
+  }
+}
+/* Finish Feature Card */
+.finish-card {
+  position: fixed;
+  left: 28px;
+  bottom: 28px;
+  z-index: 10;
+  max-width: 260px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: rgba(24, 24, 26, 0.78);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #f4f2ee;
+  font-family: system-ui, -apple-system, sans-serif;
+  pointer-events: none;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+.finish-card.pulse {
+  transform: translateY(-4px);
+}
+.finish-tag {
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #d4ad6a;
+  margin-bottom: 4px;
+}
+.finish-card h2 {
+  margin: 0 0 8px 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+.finish-card ul {
+  margin: 0;
+  padding-left: 16px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: rgba(244, 242, 238, 0.85);
+}
+/* Volume Slider */
+.vol-control {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: rgba(24, 24, 26, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #f4f2ee;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.vol-control input[type="range"] {
+  width: 100%;
+  accent-color: #d4ad6a;
+  cursor: pointer;
+}

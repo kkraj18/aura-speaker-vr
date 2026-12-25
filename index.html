@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AURA Speaker VR</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <header class="brand-lockup">
+      <span class="eyebrow">Acoustic Series · Studio IV</span>
+      <h1>AURA</h1>
+    </header>
+
+    <aside class="side-dock" aria-label="Speaker controls">
+      <button id="btn-explode" type="button">
+        <span class="idx">01</span>
+        <span class="lbl">Exploded View</span>
+      </button>
+      <button id="btn-finish" type="button">
+        <span class="idx">02</span>
+        <span class="lbl">Rose Gold</span>
+      </button>
+      <button id="btn-music" type="button">
+        <span class="idx">03</span>
+        <span class="lbl">Play Music</span>
+      </button>
+      <label class="vol-control" for="vol-slider">
+        <span>Vol <strong id="vol-val">50%</strong></span>
+        <input id="vol-slider" type="range" min="0" max="100" value="50" />
+      </label>
+    </aside>
+
+    <section id="finish-card" class="finish-card" aria-live="polite">
+      <div class="finish-tag">Active Finish</div>
+      <h2 id="finish-name">Rose Gold</h2>
+      <ul id="finish-specs">
+        <li>Anodized rose-copper grille &amp; bezel</li>
+        <li>Matte obsidian acoustic enclosure</li>
+        <li>Brushed champagne brass trim</li>
+      </ul>
+    </section>
+    <div id="app"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
